@@ -137,24 +137,17 @@ export function ShareDialog({ payload, onClose }: ShareDialogProps) {
 
             {/* Responsive Split: Live Artwork Preview + Controls */}
             <div className="mt-6 grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
-              {/* Scaled Live Preview Column */}
+              {/* Scaled Live Preview Column (mobile-safe scaling, zero horizontal clipping) */}
               <div className="flex flex-col items-center lg:col-span-6">
-                <div className="w-full overflow-hidden rounded-2xl border border-hairline bg-[#040610] p-3">
+                <div className="w-full overflow-hidden rounded-2xl border border-hairline bg-void/90 p-3">
                   <div className="mx-auto flex justify-center overflow-hidden">
-                    <div
-                      style={{
-                        width: "100%",
-                        maxWidth: "320px",
-                      }}
-                      className="flex justify-center"
-                    >
+                    <div className="flex w-full max-w-[320px] justify-center">
                       <div
+                        className="origin-top scale-[0.48] sm:scale-[0.58]"
                         style={{
-                          transform: "scale(0.58)",
-                          transformOrigin: "top center",
                           width: `${design.template.exportWidth}px`,
                           marginBottom: `-${Math.round(
-                            design.computedMinHeight * 0.42
+                            design.computedMinHeight * 0.44
                           )}px`,
                         }}
                       >
@@ -184,7 +177,7 @@ export function ShareDialog({ payload, onClose }: ShareDialogProps) {
                           key={tpl.id}
                           type="button"
                           onClick={() => setSelectedTemplateId(tpl.id)}
-                          className={`min-h-10 rounded-xl border px-3.5 text-xs transition-colors ${
+                          className={`min-h-11 rounded-xl border px-3.5 text-xs transition-colors active:scale-[0.98] ${
                             active
                               ? "border-champagne bg-surface-elevated text-ivory"
                               : "border-hairline bg-indigo-night/55 text-mist hover:border-champagne/40 hover:text-ivory"
@@ -206,7 +199,7 @@ export function ShareDialog({ payload, onClose }: ShareDialogProps) {
                         key={val}
                         type="button"
                         onClick={() => setScale(val)}
-                        className={`min-h-10 rounded-xl border px-4 text-xs transition-colors ${
+                        className={`min-h-11 rounded-xl border px-4 text-xs transition-colors active:scale-[0.98] ${
                           scale === val
                             ? "border-champagne bg-surface-elevated text-champagne-soft"
                             : "border-hairline bg-indigo-night/50 text-mist hover:text-ivory"

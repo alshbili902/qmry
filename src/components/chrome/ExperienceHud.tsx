@@ -121,7 +121,7 @@ export function ExperienceHud() {
       </div>
 
       {/* Top Cinematic Header Controls */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-start justify-between px-4 pt-4 sm:px-8 sm:pt-6">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-start justify-between gap-2 px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6">
         {/* Top-Start (Right in RTL): Identity, 100-Page Atlas & 1,000-Page Universe Entry */}
         <div ref={chaptersRef} className="pointer-events-auto relative flex items-center gap-2">
           <button
@@ -129,22 +129,22 @@ export function ExperienceHud() {
             onClick={() => setChaptersOpen((v) => !v)}
             aria-expanded={chaptersOpen}
             aria-label={qamariConfig.ui.chaptersMenuLabel}
-            className="group flex min-h-11 items-center gap-2.5 rounded-xl border border-[#f5efe6]/[0.11] bg-[#0b1024]/78 px-3.5 py-2 text-[#f5efe6] backdrop-blur-md transition-colors duration-200 hover:border-[#dfc18a]/40 hover:bg-[#11162c]/90"
+            className="surface-nocturne group flex min-h-11 items-center gap-2.5 rounded-xl px-3.5 py-2 text-ivory transition-[border-color,background-color,transform] duration-200 hover:border-champagne/40 hover:bg-surface-raised active:scale-[0.98]"
           >
-            <LunarCrest className="h-[18px] w-[18px] shrink-0 text-[#dfc18a]" />
+            <LunarCrest className="h-[18px] w-[18px] shrink-0 text-champagne" />
             <span className="flex items-center gap-2 text-sm font-medium">
-              <span className="font-poetic text-base text-[#f5efe6]">
+              <span className="font-poetic text-base text-ivory">
                 {qamariConfig.identity.projectNameAr}
               </span>
               <span
                 aria-hidden="true"
-                className="h-3.5 w-[1px] bg-[#f5efe6]/15"
+                className="h-3.5 w-[1px] bg-ivory/15"
               />
-              <span className="tabular-nums text-xs text-[#dfc18a]">
+              <span className="tabular-nums text-xs text-champagne">
                 {toArabicChapterNumber(sceneIndex)} /{" "}
                 {toArabicChapterNumber(totalScenes - 1)}
               </span>
-              <span className="hidden max-w-[140px] truncate text-xs text-[#c8c1d4] sm:inline">
+              <span className="hidden max-w-[140px] truncate text-xs text-mist sm:inline">
                 {currentSceneMeta?.title}
               </span>
             </span>
@@ -153,9 +153,9 @@ export function ExperienceHud() {
           <Link
             href="/universe"
             aria-label="استكشاف كون الألف تجربة"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#dfc18a]/30 bg-[#0b1024]/78 px-3 py-2 text-xs text-[#ead4aa] backdrop-blur-md transition-colors duration-200 hover:border-[#dfc18a]/65 hover:bg-[#11162c]/90"
+            className="surface-nocturne inline-flex min-h-11 items-center gap-2 rounded-xl border-champagne/30 px-3 py-2 text-xs text-champagne-soft transition-[border-color,background-color,transform] duration-200 hover:border-champagne/65 hover:bg-surface-raised active:scale-[0.98]"
           >
-            <Compass className="h-4 w-4 shrink-0 text-[#dfc18a]" strokeWidth={1.6} />
+            <Compass className="h-4 w-4 shrink-0 text-champagne" strokeWidth={1.6} />
             <span className="hidden md:inline">كون ١٠٠٠ تجربة</span>
             <span className="tabular-nums md:hidden">١٠٠٠</span>
           </Link>
@@ -168,13 +168,13 @@ export function ExperienceHud() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -6 }}
                 transition={{ duration: 0.22, ease: CINEMATIC_EASE }}
-                className="absolute start-0 top-14 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-[#f5efe6]/[0.13] bg-[#0b1024]/96 p-3.5 shadow-2xl backdrop-blur-xl"
+                className="surface-letter absolute start-0 top-14 w-[calc(100vw-2rem)] max-w-sm rounded-2xl p-4"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#dfc18a]">
+                  <span className="text-xs font-medium text-champagne">
                     أطلس الرحلة · ١٠٠ صفحة
                   </span>
-                  <span className="tabular-nums text-xs text-[#8d879e]">
+                  <span className="tabular-nums text-xs text-slate-quiet">
                     تمت زيارة {toArabicDigits(visitedScenes.length)}
                   </span>
                 </div>
@@ -193,11 +193,11 @@ export function ExperienceHud() {
                     placeholder="انتقلي إلى رقم صفحة (1 - 100)"
                     aria-label="انتقال مباشر إلى رقم الصفحة"
                     dir="ltr"
-                    className="min-h-10 flex-1 rounded-lg border border-[#f5efe6]/[0.12] bg-[#050712]/70 px-3 text-end text-xs text-[#f5efe6] placeholder:text-[#8d879e]"
+                    className="min-h-11 flex-1 rounded-xl border border-hairline bg-void/70 px-3 text-end text-xs text-ivory placeholder:text-slate-quiet"
                   />
                   <button
                     type="submit"
-                    className="min-h-10 rounded-lg border border-[#dfc18a]/35 bg-[#171c36] px-3.5 text-xs text-[#f5efe6] transition-colors hover:border-[#dfc18a]"
+                    className="min-h-11 rounded-xl border border-hairline-gold bg-surface-elevated px-3.5 text-xs text-ivory transition-colors hover:border-champagne active:scale-[0.98]"
                   >
                     انتقال
                   </button>
@@ -212,10 +212,10 @@ export function ExperienceHud() {
                         key={act.id}
                         type="button"
                         onClick={() => setSelectedActId(act.id)}
-                        className={`min-h-9 rounded-lg border text-xs tabular-nums transition-colors ${
+                        className={`min-h-11 rounded-xl border text-xs tabular-nums transition-colors ${
                           isActiveAct
-                            ? "border-[#dfc18a]/60 bg-[#1a203e] text-[#dfc18a]"
-                            : "border-[#f5efe6]/[0.08] bg-[#070b1a]/70 text-[#8d879e] hover:text-[#f5efe6]"
+                            ? "border-champagne/60 bg-surface-elevated text-champagne"
+                            : "border-hairline bg-void/50 text-slate-quiet hover:text-ivory"
                         }`}
                       >
                         {act.arabicNumber}
@@ -225,11 +225,11 @@ export function ExperienceHud() {
                 </div>
 
                 {/* Selected Act Title */}
-                <div className="mb-2 border-b border-[#f5efe6]/[0.08] pb-2 text-start">
-                  <p className="font-poetic text-base text-[#f5efe6]">
+                <div className="mb-2 border-b border-hairline pb-2 text-start">
+                  <p className="font-poetic text-base text-ivory">
                     الباب {activeAct.arabicNumber} · {activeAct.title}
                   </p>
-                  <p className="text-xs text-[#8d879e]">{activeAct.subtitle}</p>
+                  <p className="text-xs text-slate-quiet">{activeAct.subtitle}</p>
                 </div>
 
                 {/* 10 Pages inside the selected Act */}
@@ -245,16 +245,16 @@ export function ExperienceHud() {
                             goToScene(scene.id);
                             setChaptersOpen(false);
                           }}
-                          className={`flex min-h-10 w-full items-center justify-between rounded-xl px-3 py-1.5 text-start text-sm transition-colors duration-150 ${
+                          className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 py-1.5 text-start text-sm transition-colors duration-150 ${
                             isCurrent
-                              ? "border border-[#dfc18a]/35 bg-[#171c36] text-[#f5efe6]"
-                              : "border border-transparent text-[#c8c1d4] hover:bg-[#141931] hover:text-[#f5efe6]"
+                              ? "border border-champagne/35 bg-surface-elevated text-ivory"
+                              : "border border-transparent text-mist hover:bg-surface-raised hover:text-ivory"
                           }`}
                         >
-                          <span className="flex items-center gap-3">
+                          <span className="flex min-w-0 items-center gap-3">
                             <span
                               className={`tabular-nums text-xs ${
-                                isCurrent ? "text-[#dfc18a]" : "text-[#8d879e]"
+                                isCurrent ? "text-champagne" : "text-slate-quiet"
                               }`}
                             >
                               {scene.arabicNumber}
@@ -265,10 +265,10 @@ export function ExperienceHud() {
                             aria-hidden="true"
                             className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                               isCurrent
-                                ? "bg-[#dfc18a]"
+                                ? "bg-champagne"
                                 : isVisited
-                                ? "bg-[#f5efe6]/40"
-                                : "bg-[#f5efe6]/12"
+                                ? "bg-ivory/40"
+                                : "bg-ivory/12"
                             }`}
                           />
                         </button>
@@ -283,7 +283,7 @@ export function ExperienceHud() {
 
         {/* Top-End (Left in RTL): Floating Music Controller */}
         <div ref={audioRef} className="pointer-events-auto relative">
-          <div className="flex items-center gap-1 rounded-xl border border-[#f5efe6]/[0.11] bg-[#0b1024]/78 p-1 backdrop-blur-md">
+          <div className="surface-nocturne flex items-center gap-0.5 rounded-xl p-1">
             <button
               type="button"
               onClick={() => void toggleMusic()}
@@ -292,10 +292,10 @@ export function ExperienceHud() {
                   ? qamariConfig.ui.musicPauseLabel
                   : qamariConfig.ui.musicPlayLabel
               }
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-[#f5efe6] transition-colors duration-150 hover:bg-[#f5efe6]/[0.08] hover:text-[#dfc18a]"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-ivory transition-colors duration-150 hover:bg-ivory/[0.08] hover:text-champagne"
             >
               {audio.isBuffering ? (
-                <Loader2 className="h-4 w-4 animate-spin text-[#dfc18a]" strokeWidth={1.6} />
+                <Loader2 className="h-4 w-4 animate-spin text-champagne" strokeWidth={1.6} />
               ) : audio.isPlaying ? (
                 <Pause className="h-4 w-4" strokeWidth={1.6} />
               ) : (
@@ -311,7 +311,7 @@ export function ExperienceHud() {
                 {[0, 1, 2].map((bar) => (
                   <span
                     key={bar}
-                    className={`w-[2px] rounded-full bg-[#dfc18a] ${
+                    className={`w-[2px] rounded-full bg-champagne ${
                       audio.isPlaying && !audio.isMuted
                         ? "audio-bar h-full"
                         : "h-1 opacity-40"
@@ -324,7 +324,7 @@ export function ExperienceHud() {
                   />
                 ))}
               </div>
-              <span className="max-w-[160px] truncate text-xs text-[#c8c1d4]">
+              <span className="max-w-[160px] truncate text-xs text-mist">
                 {audio.movementTitleAr || qamariConfig.audio.trackTitleAr}
               </span>
             </div>
@@ -337,7 +337,7 @@ export function ExperienceHud() {
                   ? qamariConfig.ui.musicUnmuteLabel
                   : qamariConfig.ui.musicMuteLabel
               }
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-[#c8c1d4] transition-colors duration-150 hover:bg-[#f5efe6]/[0.08] hover:text-[#f5efe6]"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-mist transition-colors duration-150 hover:bg-ivory/[0.08] hover:text-ivory"
             >
               {audio.isMuted || audio.volume === 0 ? (
                 <VolumeX className="h-4 w-4" strokeWidth={1.6} />
@@ -351,7 +351,7 @@ export function ExperienceHud() {
               onClick={() => setVolumeOpen((v) => !v)}
               aria-expanded={volumeOpen}
               aria-label={qamariConfig.ui.volumeLabel}
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-[#c8c1d4] transition-colors duration-150 hover:bg-[#f5efe6]/[0.08] hover:text-[#f5efe6]"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-mist transition-colors duration-150 hover:bg-ivory/[0.08] hover:text-ivory"
             >
               <SlidersHorizontal className="h-4 w-4" strokeWidth={1.6} />
             </button>
@@ -364,13 +364,13 @@ export function ExperienceHud() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -6 }}
                 transition={{ duration: 0.2, ease: CINEMATIC_EASE }}
-                className="absolute end-0 top-14 w-56 rounded-2xl border border-[#f5efe6]/[0.12] bg-[#0b1024]/95 p-4 shadow-2xl backdrop-blur-xl"
+                className="surface-letter absolute end-0 top-14 w-56 rounded-2xl p-4"
               >
                 <div className="mb-3 flex items-center justify-between text-xs">
-                  <span className="text-[#c8c1d4]">
+                  <span className="text-mist">
                     {qamariConfig.ui.volumeLabel}
                   </span>
-                  <span className="tabular-nums text-[#dfc18a]">
+                  <span className="tabular-nums text-champagne">
                     {toArabicDigits(
                       Math.round((audio.isMuted ? 0 : audio.volume) * 100)
                     )}
@@ -389,15 +389,15 @@ export function ExperienceHud() {
                 />
 
                 {audio.hasError && audio.errorMessageAr && (
-                  <div className="mt-3 space-y-2 border-t border-[#f5efe6]/[0.08] pt-3 text-start">
-                    <p className="text-[11px] leading-relaxed text-[#e29eae]">
+                  <div className="mt-3 space-y-2 border-t border-hairline pt-3 text-start">
+                    <p className="text-xs leading-relaxed text-rose-velvet">
                       {audio.errorMessageAr}
                     </p>
                     <a
                       href={audio.youtubeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#dfc18a]/35 bg-[#171c36] px-3 text-xs text-[#ead4aa] transition-colors hover:border-[#dfc18a]"
+                      className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-hairline-gold bg-surface-elevated px-3 text-xs text-champagne-soft transition-colors hover:border-champagne"
                     >
                       <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.6} />
                       <span>فتح المقطع على يوتيوب</span>
@@ -418,13 +418,13 @@ export function ExperienceHud() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 8 }}
             transition={{ duration: 0.3, ease: CINEMATIC_EASE }}
-            className="pointer-events-none fixed bottom-4 start-4 z-30 sm:bottom-6 sm:start-8"
+            className="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] start-4 z-30 sm:bottom-6 sm:start-8"
           >
             <button
               type="button"
               onClick={prevScene}
               aria-label={qamariConfig.ui.backLabel}
-              className="pointer-events-auto flex min-h-11 items-center gap-2 rounded-xl border border-[#f5efe6]/[0.1] bg-[#0b1024]/75 px-3.5 py-2 text-xs text-[#c8c1d4] backdrop-blur-md transition-colors duration-200 hover:border-[#dfc18a]/35 hover:text-[#f5efe6]"
+              className="surface-nocturne pointer-events-auto flex min-h-11 items-center gap-2 rounded-xl px-3.5 py-2 text-xs text-mist transition-[border-color,color,transform] duration-200 hover:border-champagne/35 hover:text-ivory active:scale-[0.98]"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={1.6} />
               <span>{qamariConfig.ui.backLabel}</span>

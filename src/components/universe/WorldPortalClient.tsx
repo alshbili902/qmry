@@ -157,19 +157,19 @@ export function WorldPortalClient({
           </div>
         </section>
 
-        {/* 50 Experiences Grid */}
-        <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 50 Experiences Editorial Index (hairline-divided 2-column layout — eliminates card wall) */}
+        <section className="mt-10 grid grid-cols-1 gap-x-8 md:grid-cols-2">
           {visible.map((exp) => {
             const fav = isFavorite(exp.id);
             const visited = recentIds.includes(exp.id);
             return (
-              <div
+              <article
                 key={exp.id}
-                className="group flex flex-col justify-between rounded-2xl border border-hairline bg-indigo-night/65 p-5 text-start transition-colors hover:border-champagne/45"
+                className="group flex flex-col justify-between border-t border-hairline py-5 text-start transition-colors hover:border-champagne/45"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-xs text-slate-quiet">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-quiet">
                       <span
                         className="tabular-nums font-medium"
                         style={{ color: world.theme.accent }}
@@ -178,10 +178,15 @@ export function WorldPortalClient({
                       </span>
                       <span>·</span>
                       <span>{exp.subcategory}</span>
+                      <span>·</span>
+                      <span>
+                        {ENGINE_ARABIC_LABELS[exp.engine]}
+                        {visited ? " · زُرت" : ""}
+                      </span>
                     </div>
                     <Link
                       href={exp.route}
-                      className="font-poetic block text-xl text-ivory hover:text-champagne-soft"
+                      className="font-poetic block text-xl text-ivory transition-colors hover:text-champagne-soft sm:text-2xl"
                     >
                       {exp.titleAr}
                     </Link>
@@ -191,7 +196,7 @@ export function WorldPortalClient({
                     type="button"
                     onClick={() => toggleFavorite(exp.id)}
                     aria-label={fav ? "إزالة من المفضلة" : "إضافة للمفضلة"}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-hairline transition-colors hover:border-champagne/45"
                   >
                     <Heart
                       className={`h-4 w-4 ${
@@ -202,25 +207,20 @@ export function WorldPortalClient({
                   </button>
                 </div>
 
-                <p className="mt-2 line-clamp-2 text-xs text-mist">
-                  {exp.content.subline}
-                </p>
-
-                <div className="mt-4 flex items-center justify-between border-t border-hairline pt-3 text-xs">
-                  <span className="text-slate-quiet">
-                    {ENGINE_ARABIC_LABELS[exp.engine]}
-                    {visited ? " · زُرت" : ""}
-                  </span>
+                <div className="mt-2.5 flex items-end justify-between gap-4">
+                  <p className="line-clamp-2 text-xs leading-relaxed text-mist">
+                    {exp.content.subline}
+                  </p>
                   <Link
                     href={exp.route}
-                    className="inline-flex items-center gap-1"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-medium"
                     style={{ color: world.theme.accentSoft }}
                   >
                     <span>افتحي</span>
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
                   </Link>
                 </div>
-              </div>
+              </article>
             );
           })}
         </section>

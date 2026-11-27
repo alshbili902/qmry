@@ -128,7 +128,7 @@ export function ExperienceViewClient({
               onClick={() => toggleFavorite(experience.id)}
               aria-label={fav ? "إزالة من المفضلة" : "حفظ في المفضلة"}
               aria-pressed={fav}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-hairline bg-indigo-night/75 px-3 text-xs text-mist transition-colors hover:border-champagne/45 hover:text-ivory"
+              className="surface-nocturne inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 text-xs text-mist transition-[border-color,color,transform] hover:border-champagne/45 hover:text-ivory active:scale-[0.98]"
             >
               <Heart
                 className={`h-4 w-4 ${

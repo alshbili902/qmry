@@ -21,6 +21,7 @@ import { Scene05Garden } from "@/components/scenes/Scene05Garden";
 import { Scene06Memories } from "@/components/scenes/Scene06Memories";
 import { Scene07FinalGift } from "@/components/scenes/Scene07FinalGift";
 import { BespokePageRenderer } from "@/components/scenes/BespokePageRenderer";
+import { UniqueStageRouter } from "@/components/stages/UniqueStageRouter";
 
 function SceneStage() {
   const {
@@ -41,6 +42,14 @@ function SceneStage() {
 
     const bespokePage = BESPOKE_PAGES_MAP[sceneIndex + 1];
     if (bespokePage) {
+      if (bespokePage.pageNumber >= 8) {
+        return (
+          <UniqueStageRouter
+            page={bespokePage}
+            reducedMotion={prefersReducedMotion}
+          />
+        );
+      }
       return <BespokePageRenderer page={bespokePage} />;
     }
     return <Scene01Universe />;

@@ -34,10 +34,18 @@ export function SharedContentRenderer({ payload }: SharedContentRendererProps) {
           </span>
         </div>
 
-        {/* Full Artistic Presentation */}
-        <div className="w-full max-w-[540px] overflow-hidden rounded-2xl shadow-2xl">
-          <div className="flex justify-center overflow-x-auto">
-            <ShareArtCanvas payload={payload} design={design} />
+        {/* Full Artistic Presentation (responsive scaling so 540px artwork never clips on mobile) */}
+        <div className="w-full max-w-[540px] overflow-hidden rounded-2xl border border-hairline shadow-2xl">
+          <div className="flex justify-center overflow-hidden">
+            <div
+              className="origin-top scale-[0.62] sm:scale-100 sm:!mb-0"
+              style={{
+                width: `${design.template.exportWidth}px`,
+                marginBottom: `calc(-${Math.round(design.computedMinHeight * 0.38)}px)`,
+              }}
+            >
+              <ShareArtCanvas payload={payload} design={design} />
+            </div>
           </div>
         </div>
 
