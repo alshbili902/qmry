@@ -1,0 +1,38 @@
+{
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": 5139,
+    "files": [
+      "static/chunks/139.7a5a8e93a21948c1.js"
+    ]
+  },
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": 1646,
+    "files": [
+      "static/chunks/646.f342b7cffc01feb0.js"
+    ]
+  },
+  "components\\universe\\ExperienceEngineRouter.tsx -> @/components/universe/engines/CelestialEngines": {
+    "id": 1912,
+    "files": [
+      "static/chunks/912.5c77d4be5adcf009.js"
+    ]
+  },
+  "components\\universe\\ExperienceEngineRouter.tsx -> @/components/universe/engines/GardenMysteryEngines": {
+    "id": 1817,
+    "files": [
+      "static/chunks/817.763f6722729c4dba.js"
+    ]
+  },
+  "components\\universe\\ExperienceEngineRouter.tsx -> @/components/universe/engines/LetterStoryEngines": {
+    "id": 2113,
+    "files": [
+      "static/chunks/113.9743d55824634863.js"
+    ]
+  },
+  "components\\universe\\ExperienceEngineRouter.tsx -> @/components/universe/engines/PlayQuestionEngines": {
+    "id": 3266,
+    "files": [
+      "static/chunks/266.c1edd948b1450e14.js"
+    ]
+  }
+}

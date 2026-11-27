@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  /* Nocturne Celestial Cinema — Dominant Midnight Ramp */
+  --color-void: #050712;
+  --color-night: #0b1024;
+  --color-indigo-night: #0b1024;
+  --color-indigo-deep: #111633;
+  --color-plum-twilight: #1a1530;
+  --color-surface-raised: #14192e;
+  --color-surface-elevated: #171c36;
+
+  /* Text Roles (3-tier WCAG AA+ contrast on #050712) */
+  --color-ivory: #f5efe6;
+  --color-mist: #c7c0d4;
+  --color-slate-quiet: #8d879e;
+
+  /* Intentional Accents */
+  --color-champagne: #dfc18a;
+  --color-champagne-soft: #ead4aa;
+  --color-rose-velvet: #d48a9b;
+  --color-rose-deep: #8f4c60;
+
+  /* Hairlines */
+  --color-hairline: rgba(245, 239, 230, 0.11);
+  --color-hairline-gold: rgba(223, 193, 138, 0.28);
+
+  /* Fonts mapped from next/font variables */
+  --font-sans: var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-amiri), Georgia, serif;
+  --font-hand: var(--font-aref-ruqaa), var(--font-amiri), serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-void: #050712;
+  --bg-night: #0b1024;
+  --bg-plum: #1a1530;
+  --text-primary: #f5efe6;
+  --text-secondary: #c7c0d4;
+  --text-muted: #8d879e;
+  --accent-gold: #dfc18a;
+  --accent-rose: #d48a9b;
+  --border-subtle: rgba(245, 239, 230, 0.11);
+  --border-gold: rgba(223, 193, 138, 0.28);
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Strict zero letter-spacing and zero fake italic on Arabic to protect cursive shaping */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] p,
+[dir="rtl"] button,
+[dir="rtl"] span,
+[dir="rtl"] a {
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+/* Typography roles */
+.arabic-display,
+.font-poetic {
+  font-family: var(--font-serif);
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+.arabic-hand,
+.font-handwritten {
+  font-family: var(--font-hand);
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+.arabic-prose,
+.font-narrative {
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  font-weight: 400;
+}
+
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Champagne-gold accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Quiet chrome & letter parchment surfaces */
+.surface-nocturne {
+  background-color: rgba(11, 16, 36, 0.74);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.surface-parchment,
+.surface-letter {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 21, 38, 0.96) 0%,
+    rgba(13, 15, 29, 0.98) 100%
+  );
+  border: 1px solid rgba(223, 193, 138, 0.26);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+}
+
+/* RTL directional icon flip */
+[dir="rtl"] .icon-directional {
+  transform: scaleX(-1);
+}
+
+/* Styled audio range slider */
+.qamari-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(245, 239, 230, 0.16);
+  cursor: pointer;
+}
+
+.qamari-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #dfc18a;
+  border: 2px solid #0b1024;
+  transition: transform 150ms ease-out;
+}
+
+.qamari-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.qamari-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #dfc18a;
+  border: 2px solid #0b1024;
+}
+
+/* Subtle acoustic equalizer bars when soundtrack plays */
+@keyframes acoustic-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.acoustic-bar,
+.audio-bar {
+  transform-origin: bottom;
+  animation: acoustic-bar 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060917"/>
+      <stop offset="50%" stop-color="#111734"/>
+      <stop offset="100%" stop-color="#1E1734"/>
+    </linearGradient>
+    <radialGradient id="moonHalo1" cx="0.54" cy="0.33" r="0.35">
+      <stop offset="0%" stop-color="#F5EFE6" stop-opacity="0.36"/>
+      <stop offset="45%" stop-color="#DFC18A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#060917" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B1F38"/>
+      <stop offset="100%" stop-color="#080B18"/>
+    </linearGradient>
+    <radialGradient id="roseBloom1" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0%" stop-color="#E7A5B4"/>
+      <stop offset="65%" stop-color="#B9657B"/>
+      <stop offset="100%" stop-color="#61283B"/>
+    </radialGradient>
+    <clipPath id="archClip1">
+      <path d="M130 780 L130 370 C130 200 250 110 400 110 C550 110 670 200 670 370 L670 780 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="1000" fill="#070A17"/>
+  <!-- Arch Window Sky -->
+  <g clip-path="url(#archClip1)">
+    <rect x="120" y="100" width="560" height="690" fill="url(#sky1)"/>
+    <rect x="120" y="100" width="560" height="690" fill="url(#moonHalo1)"/>
+    <!-- Delicate Stars -->
+    <circle cx="220" cy="240" r="1.8" fill="#F5EFE6" opacity="0.8"/>
+    <circle cx="290" cy="195" r="1.2" fill="#DFC18A" opacity="0.7"/>
+    <circle cx="520" cy="210" r="2" fill="#F5EFE6" opacity="0.85"/>
+    <circle cx="585" cy="285" r="1.4" fill="#DFC18A" opacity="0.6"/>
+    <circle cx="205" cy="390" r="1.3" fill="#F5EFE6" opacity="0.55"/>
+    <circle cx="595" cy="430" r="1.6" fill="#F5EFE6" opacity="0.65"/>
+    <circle cx="340" cy="280" r="1.1" fill="#F5EFE6" opacity="0.5"/>
+    <circle cx="480" cy="480" r="1.3" fill="#DFC18A" opacity="0.45"/>
+    <!-- Crescent Moon -->
+    <path d="M448 258 A62 62 0 1 0 515 352 A48 48 0 1 1 448 258 Z" fill="#F5EFE6" opacity="0.94"/>
+    <!-- Soft night clouds -->
+    <ellipse cx="260" cy="590" rx="220" ry="38" fill="#182042" opacity="0.55"/>
+    <ellipse cx="530" cy="635" rx="240" ry="44" fill="#151936" opacity="0.62"/>
+    <!-- Distant hills -->
+    <path d="M120 710 Q280 650 430 695 T680 680 L680 790 L120 790 Z" fill="#0B0F22"/>
+  </g>
+  <!-- Arch Frame Hairline -->
+  <path d="M130 780 L130 370 C130 200 250 110 400 110 C550 110 670 200 670 370 L670 780" stroke="#DFC18A" stroke-opacity="0.32" stroke-width="2" fill="none"/>
+  <path d="M148 780 L148 374 C148 214 260 128 400 128 C540 128 652 214 652 374 L652 780" stroke="#F5EFE6" stroke-opacity="0.1" stroke-width="1" fill="none"/>
+  <!-- Stone Sill -->
+  <rect x="70" y="778" width="660" height="222" fill="url(#sill1)"/>
+  <line x1="70" y1="779" x2="730" y2="779" stroke="#DFC18A" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Slender Crystal Vase & Single Luminous Rose -->
+  <g transform="translate(330, 560)">
+    <!-- Stem -->
+    <path d="M70 90 C68 135 72 175 70 220" stroke="#4D685A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M70 142 C46 132 34 140 26 154 C44 156 58 152 70 142 Z" fill="#3B5349"/>
+    <!-- Crystal Glass -->
+    <path d="M46 146 L94 146 L86 238 C85 244 80 248 70 248 C60 248 55 244 54 238 Z" fill="#F5EFE6" fill-opacity="0.07" stroke="#F5EFE6" stroke-opacity="0.28" stroke-width="1.4"/>
+    <line x1="56" y1="158" x2="60" y2="230" stroke="#F5EFE6" stroke-opacity="0.24" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Rose Head -->
+    <circle cx="70" cy="74" r="30" fill="url(#roseBloom1)"/>
+    <path d="M52 72 C56 54 84 54 88 72 C82 86 58 86 52 72 Z" fill="#E9B2BE" fill-opacity="0.55"/>
+    <path d="M60 71 C64 62 76 62 80 71 C76 78 64 78 60 71 Z" fill="#F5DCE2" fill-opacity="0.65"/>
+  </g>
+</svg>

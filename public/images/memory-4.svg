@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#060816"/>
+      <stop offset="55%" stop-color="#12142B"/>
+      <stop offset="100%" stop-color="#070914"/>
+    </linearGradient>
+    <radialGradient id="constellationGlow" cx="0.5" cy="0.34" r="0.38">
+      <stop offset="0%" stop-color="#DFC18A" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#D48A9B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#060816" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pageGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#222138"/>
+      <stop offset="100%" stop-color="#131426"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg4)"/>
+  <rect width="800" height="1000" fill="url(#constellationGlow)"/>
+  <!-- Celestial Astrolabe Rings -->
+  <circle cx="400" cy="340" r="200" stroke="#DFC18A" stroke-opacity="0.2" stroke-width="1"/>
+  <circle cx="400" cy="340" r="152" stroke="#F5EFE6" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 8"/>
+  <circle cx="400" cy="340" r="98" stroke="#DFC18A" stroke-opacity="0.16" stroke-width="1"/>
+  <!-- Poetic Constellation Lines -->
+  <polyline points="295,335 355,275 400,315 450,270 508,332 455,405 400,450 345,405 295,335" stroke="#DFC18A" stroke-opacity="0.48" stroke-width="1.2" fill="none"/>
+  <g fill="#F5EFE6">
+    <circle cx="295" cy="335" r="3.2"/>
+    <circle cx="355" cy="275" r="3.6"/>
+    <circle cx="400" cy="315" r="4"/>
+    <circle cx="450" cy="270" r="3.4"/>
+    <circle cx="508" cy="332" r="3.2"/>
+    <circle cx="455" cy="405" r="3"/>
+    <circle cx="400" cy="450" r="4.2" fill="#DFC18A"/>
+    <circle cx="345" cy="405" r="3"/>
+  </g>
+  <!-- Open Velvet Journal at Bottom -->
+  <g transform="translate(150, 620)">
+    <path d="M0 40 Q125 0 250 34 L250 224 Q125 190 0 230 Z" fill="url(#pageGrad)" stroke="#DFC18A" stroke-opacity="0.28" stroke-width="1.5"/>
+    <path d="M500 40 Q375 0 250 34 L250 224 Q375 190 500 230 Z" fill="url(#pageGrad)" stroke="#DFC18A" stroke-opacity="0.28" stroke-width="1.5"/>
+    <line x1="250" y1="34" x2="250" y2="224" stroke="#DFC18A" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Subtle poetic lines on pages -->
+    <g stroke="#F5EFE6" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round">
+      <line x1="60" y1="90" x2="205" y2="82"/>
+      <line x1="60" y1="120" x2="190" y2="113"/>
+      <line x1="60" y1="150" x2="175" y2="144"/>
+      <line x1="295" y1="82" x2="438" y2="90"/>
+      <line x1="305" y1="113" x2="425" y2="120"/>
+      <line x1="320" y1="144" x2="405" y2="149"/>
+    </g>
+    <!-- Pressed Pale Rose resting on open spine -->
+    <circle cx="250" cy="128" r="14" fill="#D48A9B" opacity="0.88"/>
+    <circle cx="250" cy="128" r="7" fill="#F0C2CD" opacity="0.72"/>
+  </g>
+</svg>

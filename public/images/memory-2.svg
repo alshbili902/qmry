@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050815"/>
+      <stop offset="56%" stop-color="#101531"/>
+      <stop offset="100%" stop-color="#090D1F"/>
+    </linearGradient>
+    <radialGradient id="lanternGlowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#F7DDA6" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#DFC18A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#DFC18A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonGlow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#F5EFE6" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#E8D7BC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#050815" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1228"/>
+      <stop offset="100%" stop-color="#050712"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky2)"/>
+  <!-- Starfield -->
+  <circle cx="140" cy="150" r="1.5" fill="#F5EFE6" opacity="0.75"/>
+  <circle cx="240" cy="210" r="1.1" fill="#DFC18A" opacity="0.7"/>
+  <circle cx="620" cy="175" r="1.8" fill="#F5EFE6" opacity="0.8"/>
+  <circle cx="690" cy="260" r="1.2" fill="#F5EFE6" opacity="0.5"/>
+  <circle cx="180" cy="340" r="1.4" fill="#F5EFE6" opacity="0.6"/>
+  <circle cx="520" cy="130" r="1.2" fill="#DFC18A" opacity="0.65"/>
+  <!-- Soft Moon -->
+  <circle cx="400" cy="240" r="150" fill="url(#moonGlow2)"/>
+  <circle cx="400" cy="240" r="44" fill="#F5EFE6" opacity="0.92"/>
+  <!-- Distant Mountain Silhouette -->
+  <path d="M0 570 Q160 510 320 555 T650 535 Q730 520 800 555 L800 600 L0 600 Z" fill="#080B1A"/>
+  <!-- Midnight Lake -->
+  <rect x="0" y="596" width="800" height="404" fill="url(#water2)"/>
+  <line x1="0" y1="597" x2="800" y2="597" stroke="#DFC18A" stroke-opacity="0.18"/>
+  <!-- Moonlight Water Shimmer -->
+  <g opacity="0.45" stroke="#E8D7BC" stroke-linecap="round">
+    <line x1="362" y1="628" x2="438" y2="628" stroke-width="2"/>
+    <line x1="348" y1="654" x2="452" y2="654" stroke-width="1.6"/>
+    <line x1="366" y1="686" x2="434" y2="686" stroke-width="1.4"/>
+    <line x1="378" y1="726" x2="422" y2="726" stroke-width="1.2"/>
+    <line x1="386" y1="774" x2="414" y2="774" stroke-width="1"/>
+  </g>
+  <!-- Lantern 1 -->
+  <g transform="translate(260, 405)">
+    <circle cx="0" cy="0" r="115" fill="url(#lanternGlowA)"/>
+    <path d="M-24 -34 C-18 -46 18 -46 24 -34 L30 22 C24 34 -24 34 -30 22 Z" fill="#EBD09B" fill-opacity="0.88" stroke="#FFF4DC" stroke-opacity="0.55" stroke-width="1.2"/>
+    <ellipse cx="0" cy="14" rx="11" ry="13" fill="#FFF7E2" opacity="0.95"/>
+  </g>
+  <!-- Lantern 2 -->
+  <g transform="translate(525, 455)">
+    <circle cx="0" cy="0" r="95" fill="url(#lanternGlowA)"/>
+    <path d="M-19 -28 C-14 -38 14 -38 19 -28 L24 18 C19 28 -19 28 -24 18 Z" fill="#E6C58B" fill-opacity="0.86" stroke="#FFF4DC" stroke-opacity="0.5" stroke-width="1.2"/>
+    <ellipse cx="0" cy="11" rx="9" ry="10" fill="#FFF7E2" opacity="0.92"/>
+  </g>
+  <!-- Warm Reflections on Lake -->
+  <ellipse cx="260" cy="740" rx="48" ry="14" fill="#DFC18A" opacity="0.22"/>
+  <ellipse cx="260" cy="785" rx="30" ry="8" fill="#DFC18A" opacity="0.14"/>
+  <ellipse cx="525" cy="705" rx="38" ry="11" fill="#DFC18A" opacity="0.2"/>
+  <ellipse cx="525" cy="745" rx="22" ry="6" fill="#DFC18A" opacity="0.12"/>
+</svg>
