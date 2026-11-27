@@ -2,8 +2,8 @@
   "/icon.svg/route": "/icon.svg",
   "/_not-found/page": "/_not-found",
   "/page": "/",
-  "/experience/[id]/page": "/experience/[id]",
   "/universe/page": "/universe",
-  "/world/[slug]/page": "/world/[slug]",
-  "/share/[shareId]/page": "/share/[shareId]"
+  "/experience/[id]/page": "/experience/[id]",
+  "/share/[shareId]/page": "/share/[shareId]",
+  "/world/[slug]/page": "/world/[slug]"
 }
