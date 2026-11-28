@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Aref_Ruqaa, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { qamariConfig } from "@/config/qamari-content";
-import { UniverseStateProvider } from "@/context/universe-state-context";
-import { ShareProvider } from "@/context/share-context";
-import { PersistentYouTubeHost } from "@/components/chrome/PersistentYouTubeHost";
+import { AppProviders } from "@/components/AppProviders";
 import "./globals.css";
 
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
@@ -70,10 +68,7 @@ export default function RootLayout({
       className={`${ibmPlexArabic.variable} ${amiri.variable} ${arefRuqaa.variable}`}
     >
       <body className="bg-void text-ivory antialiased selection:bg-champagne/25 selection:text-ivory">
-        <PersistentYouTubeHost />
-        <UniverseStateProvider>
-          <ShareProvider>{children}</ShareProvider>
-        </UniverseStateProvider>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
